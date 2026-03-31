@@ -1,0 +1,151 @@
+@import "tailwindcss";
+
+@theme {
+  --color-background: #FDFBF7; /* Off-white comic paper */
+  --color-foreground: #111827; /* Deep ink black */
+  
+  --color-card: #FFFFFF;
+  --color-card-foreground: #111827;
+  
+  --color-primary: #E11D48; /* Medic Crimson */
+  --color-primary-foreground: #FFFFFF;
+  
+  --color-secondary: #FBBF24; /* Comic Saffron/Yellow */
+  --color-secondary-foreground: #111827;
+  
+  --color-accent: #10B981; /* Emerald Green */
+  --color-accent-foreground: #FFFFFF;
+  
+  --color-destructive: #EF4444;
+  --color-destructive-foreground: #FFFFFF;
+  
+  --color-border: #111827; /* Hard black comic borders */
+  --color-input: #111827;
+  --color-ring: #FBBF24;
+  
+  --radius: 0px; /* Sharp corners for comic panels, or tiny radius */
+}
+
+@layer base {
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--color-border);
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    min-height: 100vh;
+    overflow-x: hidden;
+    /* Halftone dot pattern background */
+    background-image: radial-gradient(#111827 1px, transparent 1px);
+    background-size: 20px 20px;
+  }
+}
+
+/* Comic / Neo-Brutalist Utilities */
+@layer utilities {
+  .comic-panel {
+    background-color: var(--color-card);
+    border: 4px solid var(--color-border);
+    box-shadow: 6px 6px 0px 0px var(--color-border);
+    transition: all 0.2s ease-in-out;
+  }
+
+  .comic-panel:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 8px 8px 0px 0px var(--color-border);
+  }
+
+  .comic-panel:active {
+    transform: translate(2px, 2px);
+    box-shadow: 4px 4px 0px 0px var(--color-border);
+  }
+
+  .comic-button {
+    background-color: var(--color-primary);
+    color: var(--color-primary-foreground);
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 0.75rem 1.5rem;
+    border: 3px solid var(--color-border);
+    box-shadow: 4px 4px 0px 0px var(--color-border);
+    transition: all 0.1s ease-in-out;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  
+  .comic-button:hover {
+    transform: translate(-1px, -1px);
+    box-shadow: 5px 5px 0px 0px var(--color-border);
+  }
+
+  .comic-button:active {
+    transform: translate(4px, 4px);
+    box-shadow: 0px 0px 0px 0px var(--color-border);
+  }
+
+  .comic-button-accent {
+    background-color: var(--color-secondary);
+    color: var(--color-secondary-foreground);
+  }
+
+  .comic-button-green {
+    background-color: var(--color-accent);
+    color: var(--color-accent-foreground);
+  }
+
+  /* Speech Bubble Tail classes */
+  .speech-bubble {
+    position: relative;
+    background: var(--color-card);
+    border: 4px solid var(--color-border);
+    border-radius: 12px;
+    box-shadow: 6px 6px 0px 0px var(--color-border);
+    padding: 1rem;
+  }
+
+  .speech-bubble::before {
+    content: '';
+    position: absolute;
+    bottom: -15px;
+    left: 20px;
+    border-width: 15px 15px 0 0;
+    border-style: solid;
+    border-color: var(--color-card) transparent transparent transparent;
+    z-index: 2;
+  }
+
+  .speech-bubble::after {
+    content: '';
+    position: absolute;
+    bottom: -22px;
+    left: 17px;
+    border-width: 20px 20px 0 0;
+    border-style: solid;
+    border-color: var(--color-border) transparent transparent transparent;
+    z-index: 1;
+  }
+  
+  /* Text styling for impact */
+  .comic-title {
+    -webkit-text-stroke: 1px var(--color-border);
+    text-shadow: 4px 4px 0px var(--color-secondary);
+  }
+
+  .action-burst {
+    animation: burstPop 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+  }
+
+  @keyframes burstPop {
+    0% { transform: scale(0); opacity: 0; }
+    50% { transform: scale(1.2) rotate(5deg); opacity: 1; }
+    100% { transform: scale(1) rotate(-2deg); opacity: 1; }
+  }
+}

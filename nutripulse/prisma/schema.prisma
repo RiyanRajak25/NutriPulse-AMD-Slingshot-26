@@ -1,0 +1,49 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+model User {
+  id               String      @id @default(cuid())
+  email            String      @unique
+  name             String?
+  medicalBaseline  String?     // E.g., 'Hypertension, Low Protein'
+  dailyCalorieGoal Int         @default(2000)
+  meals            MealLog[]
+  habits           HabitLog[]
+}
+
+model FoodItem {
+  id          String   @id @default(cuid())
+  name        String   @unique
+  calories    Int
+  protein     Float
+  carbs       Float
+  fat         Float
+  imageIcon   String?
+}
+
+model MealLog {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id])
+  foodName  String
+  calories  Int
+  protein   Float
+  carbs     Float
+  fat       Float
+  createdAt DateTime @default(now())
+}
+
+model HabitLog {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id])
+  date      DateTime @default(now()) // Store strictly as YYYY-MM-DD
+  score     Int      // 0-4 scale for the heatmap
+  notes     String?
+}
