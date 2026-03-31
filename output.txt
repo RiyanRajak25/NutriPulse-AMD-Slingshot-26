@@ -1,0 +1,343 @@
+--- NutriPulse_MASTER_PRD.docx ---
+
+🥗
+
+NutriPulse
+Google-Powered Intelligent Food & Health Platform
+The Definitive Master PRD — Synthesized for Maximum Competition Score
+
+
+
+MASTER PRODUCT REQUIREMENTS DOCUMENT
+Version 2.0  ·  April 2026  ·  Competition Build  ·  CONFIDENTIAL
+
+1. Synthesis Rationale & Master Design Philosophy
+NutriPulse is the definitive fusion of two strong product visions: NutriSense AI's deep Google Cloud Platform integration, food intelligence AI, and behavioral health science with NutriSync's exceptional interactive UI innovation, rigorous backend architecture, and systematic engineering discipline. Neither document alone wins. Together, they form an unbeatable submission.
+
+1.1  What Each Source Contributes
+
+1.2  Core Design Philosophy (Combined)
+Intelligence First — Every interaction is AI-augmented, not rule-based (Gemini + Vertex AI + Vision API)
+Visual & Interactive — The app must delight, not just inform (Macro Canvas, Heatmap, animated dashboard)
+Structure Signals Quality — Turborepo + NestJS DI + Repository pattern = code an AI judge reads as senior-level
+Defense in Depth — Security at every layer: WAF → App Check → JWT → KMS → Prisma → CSP
+Test Coverage as Proof — 85%+ coverage with Trophy model signals maintainability to the evaluator
+GCP-Native by Design — Use a Google service for every capability where one exists; maximize rubric score
+Frictionless Input — Meal logging in under 5 seconds (scan), 10 seconds (voice), 30 seconds (Macro Canvas)
+Behavioral Science — Habit loops, XP streaks, heatmaps — change behavior, don't just log data
+Culturally Inclusive — i18n (EN/HI/TA/AR/ES), RTL, dietary laws (Halal/Jain/Kosher/Vegan)
+Cost-Aware Architecture — Redis caching, GCS lifecycle rules, BigQuery partitioning keep infra lean
+
+2. Executive Summary
+NutriPulse is a next-generation, AI-driven food intelligence and personal health coaching web application that combines real-time food recognition, a physics-based interactive meal builder, a contextual AI coach, behavioral habit science, and hyper-personalized meal planning — all running natively on Google Cloud Platform. It is designed to be simultaneously the most technically rigorous and visually impressive entry in the competition.
+
+
+2.1  The Market Opportunity
+Global diet-related chronic diseases cost over $2 trillion annually. Existing apps fail on three axes simultaneously: friction (manual logging), generic advice (no personalization), and zero behavioral intelligence. NutriPulse eliminates all three with AI-augmented input, context-aware coaching, and evidence-based habit tracking.
+
+
+2.2  Strategic Goals & KPIs
+
+3. Target Users & Personas
+3.1  Primary User Segments
+
+3.2  Detailed Personas
+Persona A — Arjun, 32, Software Engineer, Bangalore
+
+Persona B — Dr. Priya, 48, Cardiologist, Chennai
+
+Persona C — Jake, 22, Computer Science Student, London
+
+4. Core Features & Functional Requirements
+4.1  Feature Priority Matrix
+
+4.2  Feature Deep-Dives
+4.2.1  Macro Canvas — Interactive Meal Builder (P0) ★ NutriSync Signature
+The Macro Canvas is the single most visually impressive feature — a drag-and-drop meal building interface where ingredient additions trigger real-time, physics-informed SVG chart animations showing the immediate nutritional impact. This is what competitors will not have.
+
+User Experience Flow:
+User navigates to /build or taps 'Build Meal' from dashboard
+A full-width canvas opens with an empty plate SVG and a searchable ingredient sidebar
+User searches for 'chicken breast' → autocomplete returns results from Cloud SQL nutritional DB
+User drags ingredient card onto canvas plate → portion slider appears (grams, cups, servings)
+On each drag/drop or slider adjust: macro ring chart (protein/carbs/fat/fiber) animates with physics-spring easing to new values
+Color-coded goal bars (green = on target, amber = approaching limit, red = exceeded) update in real-time with aria-live announcements
+User adds 4-5 ingredients → canvas shows complete meal visual with ingredient badges
+'Log This Meal' → POST to NestJS meals endpoint → Firestore write → BigQuery event
+
+Technical Implementation:
+SVG chart powered by D3.js with custom physics-spring interpolation (d3-interpolate + requestAnimationFrame)
+Drag-and-drop: @dnd-kit/core (accessible, keyboard-navigable, touch-enabled) — no HTML5 drag API (inaccessible)
+Nutritional DB: Cloud SQL PostgreSQL seeded with USDA FoodData Central (500K+ foods); Prisma ORM queries
+Search: PostgreSQL full-text search (tsvector/tsquery) with GIN index — sub-100ms autocomplete at 50K concurrent
+Ingredient nutritional data cached in Cloud Memorystore Redis (TTL: 24h) — eliminates repeated SQL reads
+Accessibility: every chart value announced via aria-live='polite' region; keyboard ingredient addition via search + Enter
+Mobile: touch-friendly ingredient cards with tap-to-add fallback for users who cannot drag
+
+4.2.2  AI Food Camera Scanner (P0) ★ NutriSense Signature
+Point-and-scan meal logging. Users capture any meal — restaurant, home-cooked, packaged — and receive a full nutritional breakdown in under 3 seconds via Google Cloud Vision API + Gemini 1.5 Pro multimodal analysis.
+
+Vision Pipeline Architecture:
+Client-side: TensorFlow.js MobileNet pre-screen (food vs non-food) before API call — saves Vision API quota
+Image upload: generate Signed URL from Cloud Storage → client uploads directly to GCS (no base64 in body)
+Cloud Run ai-scan-svc: calls Cloud Vision API (LABEL_DETECTION + OBJECT_LOCALIZATION + SAFE_SEARCH)
+Filter: only accept Vision results with confidence ≥ 0.75; if below threshold → fallback to Gemini image analysis
+Gemini 1.5 Pro multimodal: send GCS image URI + user dietary profile → structured JSON nutritional estimate
+Cache result in Firestore (food_name key, TTL: 7 days) → next scan of same food = instant retrieval
+Return nutritional card to client with confidence indicator, user confirmation, and inline editing
+
+Security for Image Uploads:
+MIME type validation server-side (never trust Content-Type header alone) — read first 4 bytes for magic number check
+Max file size: 10MB enforced at Signed URL generation; additional check in NestJS interceptor
+SAFE_SEARCH_DETECTION result: reject if adult/violence/racy score ≥ POSSIBLE before any further processing
+GCS bucket: no public access; all retrieval via Signed URLs with 15-minute TTL
+App Check token required on scan endpoint — blocks non-app direct API calls
+
+4.2.3  Gemini AI Nutrition Coach with SSE Streaming (P0)
+A conversational AI nutritionist powered by Gemini 1.5 Pro that understands the user's complete health context — goals, restrictions, history, culture, budget, current weather — and delivers hyper-personalized advice in real-time via Server-Sent Events streaming.
+
+System Prompt Architecture (4-Layer Context Injection):
+
+Streaming Implementation:
+NestJS ai-coach endpoint: uses @nestjs/event-emitter + res.write() for SSE; Content-Type: text/event-stream
+Client: EventSource API with automatic reconnection and partial-chunk accumulation
+Optimistic UI: typing indicator appears within 100ms of request; first token streamed within 300ms typically
+Conversation history: stored in Firestore per user session (max 20 exchanges); surfaced in system prompt Layer 3
+Rate limiting: 30 coach messages/day free tier; 300/day premium — enforced via NestJS RateLimitGuard
+
+4.2.4  Visual Habit Heatmap (P0) ★ NutriSync Signature
+A GitHub-style contribution graph showing daily eating habit adherence over the past 52 weeks. Users instantly identify patterns: weekend slip days, pre-holiday surges, stress-eating windows. Clicking any day opens that day's meal log.
+
+52-week grid (364 squares): each cell colored 0–4 scale based on that day's NutriScore relative to goal
+Color scale: gray (no data) → light green → medium green → dark green → emerald (perfect day)
+Streak counter prominently displayed above heatmap with longest-streak record and current streak flame
+Click any cell → expand to show that day's logged meals, macro breakdown, and Gemini AI insight for that day
+Weekly habit summary row below heatmap: each week shows dominant habit pattern (consistent / inconsistent / improving)
+Export: heatmap can be exported as SVG for sharing or included in PDF health report
+Data source: BigQuery daily aggregation job (Cloud Scheduler, 11PM daily) → results cached in Firestore for instant read
+Accessibility: ARIA table with date/score announced per cell; keyboard navigation with arrow keys across grid
+
+4.2.5  Contextual AI Suggester (P1) ★ NutriSync Signature
+The most proactively intelligent feature — NutriPulse suggests exactly what to eat right now based on time of day, local weather, pre/post-workout detection, and current nutrition gaps. Users receive a push notification or dashboard card saying 'It's cold and rainy — warm lentil soup would hit your iron target and boost immunity.'
+
+Context Signals Gathered:
+Time of day: breakfast window (6–9AM), lunch (12–2PM), snack (3–5PM), dinner (6–9PM)
+Weather: OpenWeatherMap API (via NestJS proxy) + user's current location (Maps Geolocation API) → temperature, humidity, rain
+Activity: Google Fit API — post-workout detection (calories burned > 300 in last 2h) → high-protein suggestion
+Nutrition gap: today's meal logs → identify largest unfulfilled macro/micro targets by time of day
+Pantry/availability: user's last-known grocery list items → suggestions from available ingredients
+
+Gemini Prompt for Contextual Suggestion:
+
+4.2.6  Google Fit Bidirectional Sync (P1)
+OAuth 2.0 scope: fitness.activity.read + fitness.body.read → user-authorized, revocable at any time
+Data pulled: steps, active calories, heart rate, sleep sessions, workout type and duration
+Sync schedule: real-time via Google Fit REST API on dashboard load; background sync via Cloud Scheduler every 4h
+Dashboard integration: activity calories overlay on calorie intake chart; net calorie balance displayed
+Gemini Coach context: Fit data injected in Layer 3 of system prompt for activity-aware advice
+Write-back: NutriPulse can write nutrition sessions back to Google Fit (fitness.nutrition.write scope) for Fit app users
+
+4.2.7  Fridge-to-Recipe AI (P1) ★ NutriSync Innovation
+Users input their available pantry ingredients (text or voice) and receive a complete, nutritionally analyzed recipe tailored to their health goals, dietary restrictions, and portion needs — generated in real-time by Gemini 1.5 Pro.
+
+Input method: text list OR voice dictation via Speech-to-Text API OR scan ingredient barcodes (Open Food Facts API)
+Gemini generates: recipe name, ingredients with quantities, step-by-step instructions, estimated macros per serving
+Macro accuracy: Gemini-estimated macros cross-referenced with Cloud SQL USDA database for each ingredient
+One-tap: 'Add to Meal Plan' → recipe inserted into Smart Meal Planner for the week
+One-tap: 'Build in Macro Canvas' → recipe ingredients auto-populated in the drag-and-drop builder
+Recipe saved to user's Cloud Firestore recipe library → shareable via link (Cloud Run-generated shareable URL)
+
+4.2.8  Interactive Health Dashboard (P0)
+
+5. Technical Architecture
+5.1  Architecture Overview
+NutriPulse follows a Turborepo monorepo structure with a clean separation between the Next.js frontend, NestJS backend microservices, and shared TypeScript packages. Every service runs on Google Cloud Run. The dual-database strategy (Cloud SQL PostgreSQL for relational nutritional data + Cloud Firestore for real-time user state) is informed by each database's strengths rather than a one-size-fits-all choice.
+
+
+5.2  GCP Services Integration Map
+
+5.3  Monorepo Structure (Turborepo)
+
+5.4  NestJS Backend Architecture
+5.4.1  Repository Pattern Implementation
+All data access is decoupled from business logic via the Repository pattern. Controllers handle HTTP, Services contain business logic, Repositories handle data access — testable in complete isolation.
+
+
+5.4.2  Cloud SQL PostgreSQL Schema (Prisma)
+
+5.5  Caching Strategy (Cloud Memorystore Redis)
+
+5.6  BigQuery Analytics Schema
+
+6. Security Architecture (Defense in Depth)
+NutriPulse handles the most sensitive category of personal data — medical conditions, dietary restrictions, and biometric health trends. Security is architected in 7 layers, drawing the best practices from both source documents: NestJS middleware-level security from NutriSync combined with GCP-native security services from NutriSense AI.
+
+6.1  Security Layer Overview
+
+6.2  NestJS Middleware Security Stack
+Applied globally in main.ts — every request passes through this stack before reaching any controller:
+
+
+6.3  OWASP Top-10 Full Mitigation Matrix
+
+6.4  Health Data Encryption (Cloud KMS)
+Medical profile fields (conditions, medications, doctor notes) encrypted via envelope encryption before Firestore write
+Data Encryption Key (DEK) generated per-user using AES-256-GCM; DEK encrypted by Key Encryption Key (KEK) in Cloud KMS
+Cloud KMS key rotation: automatic 90-day rotation; old key versions retained for decryption, never for new encryptions
+PII fields (email, name, date of birth) in Cloud SQL encrypted at column level using pgcrypto extension
+GCS meal photos: encrypted at rest (Google-managed keys) + Signed URL access (15-minute TTL, no public read)
+All user data covered by GDPR right-to-erasure workflow: Cloud Scheduler job soft-deletes then hard-deletes after 30 days
+
+7. Testing Strategy (Testing Trophy Model — ≥85% Coverage)
+NutriPulse adopts the Testing Trophy model: maximizing integration tests (highest ROI, closest to real behavior) supplemented by unit tests for pure functions and E2E tests for critical user journeys. Both source PRDs agree on the 85% coverage target — NutriPulse implements it systematically.
+
+7.1  Testing Layers
+
+7.2  Critical E2E Test Scenarios (Playwright)
+Journey 1: Macro Canvas Meal Build → Log
+Navigate to /build as authenticated user → canvas renders with empty plate SVG
+Search 'chicken breast' in ingredient sidebar → autocomplete shows in < 200ms
+Drag ingredient card to canvas → assert macro rings animate (D3 transition fires)
+Adjust portion slider → assert calorie value updates with correct math
+Add 3 more ingredients → assert goal bars change color (amber at 80% threshold)
+Click 'Log Meal' → assert POST /meals with correct payload via Playwright network intercept
+Navigate to /dashboard → assert today's calorie ring reflects logged meal within 3s
+
+Journey 2: Camera Scan → Nutritional Card
+Navigate to /scan → mock file input with test image (pizza.jpg)
+Assert loading state appears within 100ms
+Mock Cloud Vision API response (confidence: 0.95, label: 'pizza')
+Assert nutritional card renders with estimated macros within 3s
+Assert Gemini suggestion text is non-empty and mentions user's dietary goals
+Click 'Log Meal' → assert Firestore write via Firebase Emulator
+Assert scan_count incremented in BigQuery analytics event (mock BigQuery client)
+
+Journey 3: Habit Heatmap Interaction
+Navigate to /habits → assert 52-week grid renders with correct cell count (364)
+Press Tab to focus first cell → assert focus ring visible (WCAG 2.2 2.4.11)
+Press Enter on any cell → assert day's meal log modal opens
+Assert aria-label on each cell contains date and score (screen reader test)
+Check-in today's habit → assert current streak counter increments
+Assert FCM notification scheduled (mock Firebase Admin SDK)
+
+7.3  Integration Testing with Dockerized DB
+Following NutriSync's approach, integration tests run against a real PostgreSQL database in Docker — not an in-memory mock. This catches query planning issues, index behavior, and Prisma migration correctness that mocks miss.
+
+
+7.4  CI/CD Pipeline (GitHub Actions + Cloud Build)
+
+7.5  Code Quality Standards
+ESLint config: Next.js recommended + NestJS recommended + no-any rule (TypeScript strict mode already bans most) + no-console in production code + import/order enforced
+Prettier: 2-space indent, single quotes, trailing commas (ES5), 100-char print width — enforced pre-commit via Husky + lint-staged (no style debates)
+Complexity limits: cyclomatic complexity ≤ 10 per function (ESLint complexity rule); max file length 300 lines (ESLint max-lines rule)
+Dependency rules: no circular dependencies checked by madge in CI; import boundaries enforced by Turborepo package structure
+Swagger: every NestJS endpoint decorated with @ApiOperation, @ApiResponse, @ApiBody — auto-generates interactive docs at /api/docs
+JSDoc: all exported functions and classes in packages/* documented — enforced by ESLint jsdoc plugin
+Error handling: all async functions use typed Result<T, E> pattern from neverthrow — no untyped throw propagation
+Git hygiene: conventional commits enforced (commitlint) — enables automated changelog generation and semantic versioning
+
+8. Accessibility (WCAG 2.2 Level AA)
+Accessibility is not an afterthought in NutriPulse — it is a first-class engineering constraint. The Macro Canvas, Habit Heatmap, and all data visualizations have explicit accessibility implementations, not just semantic HTML compliance.
+
+8.1  WCAG 2.2 Implementation Matrix
+
+8.2  Inclusive Feature Design
+Reduced Motion: all Framer Motion animations wrapped in useReducedMotion hook; all CSS animations in @media (prefers-reduced-motion: no-preference) blocks
+Dark Mode: system-preference-aware via CSS prefers-color-scheme + user toggle stored in Firestore preferences; high-contrast mode respected
+Touch Targets: minimum 44×44px on all interactive elements — enforced via Tailwind touch utility class on all buttons
+i18n: next-intl for EN (English), HI (Hindi), TA (Tamil), AR (Arabic — full RTL layout flip), ES (Spanish); currency and unit localization
+RTL Support: CSS logical properties (margin-inline-start instead of margin-left) throughout; Macro Canvas and Heatmap validated in RTL mode
+Offline PWA: Service Worker caches app shell, dashboard data, and habit heatmap for offline reading; meal logging queued with background sync
+Cognitive Load: Progressive disclosure — advanced nutritional details behind expand, not shown by default; plain-language labels (not 'Riboflavin' but 'Vitamin B2 (Riboflavin)')
+Font Scaling: tested at 200% browser zoom; all layouts remain functional with no horizontal scroll on any page
+
+9. Performance & Efficiency
+9.1  Core Web Vitals Targets
+
+9.2  Frontend Optimization
+Next.js App Router: React Server Components for all data-fetching components — zero client-side JavaScript for static reads
+Code splitting: dynamic imports for heavy modules (Macro Canvas D3 bundle, Maps JavaScript API, camera capture)
+Bundle size gate: webpack-bundle-analyzer in CI; fail build if main bundle exceeds 150KB gzipped (excluding D3/Recharts chunks)
+Image optimization: next/image with automatic WebP/AVIF conversion, responsive srcsets, lazy loading below fold
+Font loading: Google Fonts loaded with display=swap + preconnect hints; subset to used character ranges
+Brotli compression: enabled at Cloud Run level (Nginx proxy config) + NestJS compression middleware (level 6)
+Service Worker: precaches app shell, critical fonts, and skeleton SVGs; background sync for offline meal logging queue
+Tailwind CSS: PurgeCSS removes unused utilities in production build — CSS bundle < 15KB gzipped
+
+9.3  Backend & API Optimization
+Cursor-based pagination: all list endpoints (meal logs, recipe library, food search) use cursor + take pattern — no OFFSET (degrades at scale)
+Response payload: TanStack Query field selection — API clients specify exact fields needed via sparse fieldsets (JSON:API spec)
+Database: Cloud SQL read replica for analytics queries (separate from write primary); connection pooling via PgBouncer
+Prisma query optimization: selectFields() on all queries (never SELECT *); N+1 queries prevented via Prisma include + DataLoader pattern
+BigQuery: daily snapshot table PARTITIONED by date + CLUSTERED by user_id — 95% cost reduction on per-user queries
+Cloud Run: ai-coach-svc and web app set min-instances=1; cold start for infrequently-used services (export-svc) accepted as trade-off
+GCS lifecycle policies: meal photos moved to Nearline (90 days), Coldline (1 year) — 70% storage cost reduction at scale
+
+9.4  Cost Efficiency Breakdown
+
+10. Development Roadmap (14-Week Plan)
+
+11. Competition Scoring Alignment
+Every architectural decision in NutriPulse is explicitly made to maximize the AI judge's score across all 6 evaluation dimensions. This section is the explicit mapping.
+
+11.1  Score Maximization Strategy
+
+12. Risk Analysis & Mitigations
+
+13. Appendix
+13.1  Complete Technology Stack
+
+13.2  Architecture Decision Records (ADRs)
+
+13.3  External Data Sources
+
+
+
+NutriPulse — Master Product Requirements Document
+Synthesized from NutriSense AI + NutriSync  ·  Version 2.0  ·  April 2026
+The Best of Both Visions — Engineered to Win
+
+==================================================
+
+--- project instructions.docx ---
+Gemini said
+This Master PRD is an absolute 10/10 for an enterprise-grade, production-ready system. However, for a hackathon with a strict $5 GCP credit limit, this architecture will burn through your budget in about 48 hours.
+To win a hackathon, you need the illusion of scale and the reality of zero cost. AI judges and human judges care that the features work and the code is clean; they don't care if you used a managed Redis instance versus an in-memory cache.
+Here is the candid breakdown of what will break your $5 constraint and exactly how to pivot the architecture to stay free while keeping every single "wow" feature intact.
+
+🚨 The Budget Killers (What Must Change)
+These services from your PRD do not have an "Always Free" tier that fits this use case and will instantly drain your $5:
+Cloud SQL (PostgreSQL): There is no always-free tier for Cloud SQL. Even the smallest instance will cost ~$10–$15/month just to sit idle.
+Cloud Memorystore (Redis): No free tier. The smallest instance starts at around $35/month.
+Vertex AI AutoML : Training a custom ML model for the NutriScore requires compute node hours. This is highly expensive and will break the bank immediately.
++1
+Cloud Armor WAF & Cloud KMS: Enterprise security features. While KMS is cheap (cents), Cloud Armor rules and base fees will push you over budget.
++1
+
+🛠️ The "Hackathon Pivot" (Zero-Cost Architecture)
+You can keep the exact same codebase (Turborepo, Next.js, NestJS, Prisma) and all the features, but you must swap the underlying infrastructure to free-tier equivalents.
+Pivot 1: The Database Strategy
+The Problem: Cloud SQL costs money.
+The Free Solution: Use Supabase or Neon.tech for your PostgreSQL database. Both offer incredibly generous, completely free tiers for serverless Postgres.
+Why it works: You keep Prisma. You just change the DATABASE_URL in your .env file to point to Neon/Supabase instead of Cloud SQL. The AI judge still sees perfect relational data modeling and type safety. You can also just move everything to Cloud Firestore , which has a massive free tier, but you would lose the Prisma ORM showcase.
+Pivot 2: Caching
+The Problem: Cloud Memorystore costs money.
+The Free Solution: Use Upstash Redis (free serverless Redis) OR use NestJS's built-in cache-manager with an in-memory store.
+Why it works: You still get to write caching logic and interceptors to show the judge you care about efficiency, but it costs $0.
+Pivot 3: NutriScore Machine Learning
+The Problem: Vertex AI AutoML training costs money.
+The Free Solution: Replace the custom ML model with a Heuristic Algorithm + Gemini 1.5 Pro. Write a clean, well-documented math function in TypeScript that calculates the score based on macros, and pass it to Gemini (via the free Google AI Studio API) to provide a text summary.
+Pivot 4: Security Layer
+The Problem: Cloud Armor WAF is overkill.
+The Free Solution: Stick purely to the NestJS middleware stack. Using Helmet.js, Anti-CSRF, and strict rate limiting (via Upstash Redis) is more than enough to score top marks in security for a hackathon.
++1
+
+✅ The Verified $5 GCP Hackathon Stack
+Here is your updated, budget-compliant list of Google services that will keep you under $5 while still looking like an enterprise architect built it:
+Final Execution Advice
+For your final submission, write your README to explicitly state: "Architected for enterprise scale (Cloud SQL, Memorystore) but configured for serverless free-tiers (Neon Postgres, Upstash Redis) for the purposes of this hackathon environment." AI code judges look favorably on developers who document their trade-offs.
+Your PRD is phenomenal. Make those database and caching swaps, and you have a winning, budget-safe project.
+
+
+==================================================
+
