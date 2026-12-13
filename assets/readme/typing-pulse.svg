@@ -1,0 +1,192 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="940" height="58" viewBox="0 0 940 58" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+  <title>Vision Scanner  |  Macro Canvas  |  Gemini Coach  |  52-Week Habits</title><desc>Animated typing banner</desc>
+  <defs>
+    <filter id="neonGlow" x="-1%" y="-1%" width="102%" height="102%">
+      <feGaussianBlur stdDeviation="0.1" result="coloredBlur"/>
+      <feMerge> 
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <style>
+      .neon-text {
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: 19px;
+        fill: #4BE0A8;
+        font-weight: 600;
+        filter: url(#neonGlow);
+        text-rendering: optimizeLegibility;
+      }
+      .neon-cursor {
+        fill: #4BE0A8;
+        filter: url(#neonGlow);
+        animation: neonBlink 1.0s ease-in-out infinite;
+      }
+      @keyframes neonBlink {
+        0%, 50% { opacity: 1; }
+        51%, 100% { opacity: 0.4; }
+      }
+      .neon-char {
+        opacity: 0;
+        animation: neonType 1.675s linear 0.5s forwards;
+      }
+      .emoji-icon {
+        opacity: 0;
+        animation: neonType 1.675s linear 0.5s forwards;
+      }
+      @keyframes neonType {
+        0% { opacity: 0; transform: scale(0.95); }
+        100% { opacity: 1; transform: scale(1); }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .neon-char, .emoji-icon { animation: none; opacity: 1; transform: scale(1); }
+        .neon-cursor { animation: none; opacity: 1; }
+      }
+    </style>
+  </defs>
+  
+  <rect width="940" height="58" fill="#0B1611" rx="3"/>
+  
+  <g class="neon-text">
+    <text x="20" y="35.333333333333336" class="neon-text">
+                  <tspan class="neon-char" style="animation-delay: 0s">V</tspan>
+                </text><text x="31.4" y="35.333333333333336" class="neon-text">
+                  <tspan class="neon-char" style="animation-delay: 0.025s">i</tspan>
+                </text><text x="42.8" y="35.333333333333336" class="neon-text">
+                  <tspan class="neon-char" style="animation-delay: 0.05s">s</tspan>
+                </text><text x="54.199999999999996" y="35.333333333333336" class="neon-text">
+                  <tspan class="neon-char" style="animation-delay: 0.075s">i</tspan>
+                </text><text x="65.6" y="35.333333333333336" class="neon-text">
+                  <tspan class="neon-char" style="animation-delay: 0.1s">o</tspan>
+                </text><text x="77" y="35.333333333333336" class="neon-text">
+                  <tspan class="neon-char" style="animation-delay: 0.125s">n</tspan>
+                </text><text x="88.39999999999999" y="35.333333333333336" class="neon-text">
+                  <tspan class="neon-char" style="animation-delay: 0.15s">&#160;</tspan>
+                </text><text x="99.8" y="35.333333333333336" class="neon-text">
+                  <tspan class="neon-char" style="animation-delay: 0.175s">S</tspan>
+                </text><text x="111.2" y="35.333333333333336" class="neon-text">
+                  <tspan class="neon-char" style="animation-delay: 0.2s">c</tspan>
+                </text><text x="122.6" y="35.333333333333336" class="neon-text">
+                  <tspan class="neon-char" style="animation-delay: 0.225s">a</tspan>
+                </text><text x="134" y="35.333333333333336" class="neon-text">
+                  <tspan class="neon-char" style="animation-delay: 0.25s">n</tspan>
+                </text><text x="145.39999999999998" y="35.333333333333336" class="neon-text">
+                  <tspan class="neon-char" style="animation-delay: 0.275s">n</tspan>
+                </text><text x="156.79999999999998" y="35.333333333333336" class="neon-text">
+                  <tspan class="neon-char" style="animation-delay: 0.3s">e</tspan>
+                </text><text x="168.2" y="35.333333333333336" class="neon-text">
+                  <tspan class="neon-char" style="animation-delay: 0.325s">r</tspan>
+                </text><text x="179.6" y="35.333333333333336" class="neon-text">
+                  <tspan class="neon-char" style="animation-delay: 0.35s">&#160;</tspan>
+                </text><text x="191" y="35.333333333333336" class="neon-text">
+                  <tspan class="neon-char" style="animation-delay: 0.375s">&#160;</tspan>
+                </text><text x="202.4" y="35.333333333333336" class="neon-text">
+                  <tspan class="neon-char" style="animation-delay: 0.4s">|</tspan>
+                </text><text x="213.79999999999998" y="35.333333333333336" class="neon-text">
+                  <tspan class="neon-char" style="animation-delay: 0.425s">&#160;</tspan>
+                </text><text x="225.2" y="35.333333333333336" class="neon-text">
+                  <tspan class="neon-char" style="animation-delay: 0.45s">&#160;</tspan>
+                </text><text x="236.6" y="35.333333333333336" class="neon-text">
+                  <tspan class="neon-char" style="animation-delay: 0.475s">M</tspan>
+                </text><text x="248" y="35.333333333333336" class="neon-text">
+                  <tspan class="neon-char" style="animation-delay: 0.5s">a</tspan>
+                </text><text x="259.4" y="35.333333333333336" class="neon-text">
+                  <tspan class="neon-char" style="animation-delay: 0.525s">c</tspan>
+                </text><text x="270.79999999999995" y="35.333333333333336" class="neon-text">
+                  <tspan class="neon-char" style="animation-delay: 0.55s">r</tspan>
+                </text><text x="282.2" y="35.333333333333336" class="neon-text">
+                  <tspan class="neon-char" style="animation-delay: 0.575s">o</tspan>
+                </text><text x="293.59999999999997" y="35.333333333333336" class="neon-text">
+                  <tspan class="neon-char" style="animation-delay: 0.6s">&#160;</tspan>
+                </text><text x="305" y="35.333333333333336" class="neon-text">
+                  <tspan class="neon-char" style="animation-delay: 0.625s">C</tspan>
+                </text><text x="316.4" y="35.333333333333336" class="neon-text">
+                  <tspan class="neon-char" style="animation-delay: 0.65s">a</tspan>
+                </text><text x="327.8" y="35.333333333333336" class="neon-text">
+                  <tspan class="neon-char" style="animation-delay: 0.675s">n</tspan>
+                </text><text x="339.2" y="35.333333333333336" class="neon-text">
+                  <tspan class="neon-char" style="animation-delay: 0.7s">v</tspan>
+                </text><text x="350.59999999999997" y="35.333333333333336" class="neon-text">
+                  <tspan class="neon-char" style="animation-delay: 0.725s">a</tspan>
+                </text><text x="362" y="35.333333333333336" class="neon-text">
+                  <tspan class="neon-char" style="animation-delay: 0.75s">s</tspan>
+                </text><text x="373.4" y="35.333333333333336" class="neon-text">
+                  <tspan class="neon-char" style="animation-delay: 0.775s">&#160;</tspan>
+                </text><text x="384.8" y="35.333333333333336" class="neon-text">
+                  <tspan class="neon-char" style="animation-delay: 0.8s">&#160;</tspan>
+                </text><text x="396.2" y="35.333333333333336" class="neon-text">
+                  <tspan class="neon-char" style="animation-delay: 0.825s">|</tspan>
+                </text><text x="407.59999999999997" y="35.333333333333336" class="neon-text">
+                  <tspan class="neon-char" style="animation-delay: 0.85s">&#160;</tspan>
+                </text><text x="419" y="35.333333333333336" class="neon-text">
+                  <tspan class="neon-char" style="animation-delay: 0.875s">&#160;</tspan>
+                </text><text x="430.4" y="35.333333333333336" class="neon-text">
+                  <tspan class="neon-char" style="animation-delay: 0.9s">G</tspan>
+                </text><text x="441.8" y="35.333333333333336" class="neon-text">
+                  <tspan class="neon-char" style="animation-delay: 0.925s">e</tspan>
+                </text><text x="453.2" y="35.333333333333336" class="neon-text">
+                  <tspan class="neon-char" style="animation-delay: 0.95s">m</tspan>
+                </text><text x="464.59999999999997" y="35.333333333333336" class="neon-text">
+                  <tspan class="neon-char" style="animation-delay: 0.975s">i</tspan>
+                </text><text x="476" y="35.333333333333336" class="neon-text">
+                  <tspan class="neon-char" style="animation-delay: 1s">n</tspan>
+                </text><text x="487.4" y="35.333333333333336" class="neon-text">
+                  <tspan class="neon-char" style="animation-delay: 1.025s">i</tspan>
+                </text><text x="498.79999999999995" y="35.333333333333336" class="neon-text">
+                  <tspan class="neon-char" style="animation-delay: 1.05s">&#160;</tspan>
+                </text><text x="510.2" y="35.333333333333336" class="neon-text">
+                  <tspan class="neon-char" style="animation-delay: 1.075s">C</tspan>
+                </text><text x="521.5999999999999" y="35.333333333333336" class="neon-text">
+                  <tspan class="neon-char" style="animation-delay: 1.1s">o</tspan>
+                </text><text x="533" y="35.333333333333336" class="neon-text">
+                  <tspan class="neon-char" style="animation-delay: 1.125s">a</tspan>
+                </text><text x="544.4" y="35.333333333333336" class="neon-text">
+                  <tspan class="neon-char" style="animation-delay: 1.15s">c</tspan>
+                </text><text x="555.8" y="35.333333333333336" class="neon-text">
+                  <tspan class="neon-char" style="animation-delay: 1.175s">h</tspan>
+                </text><text x="567.1999999999999" y="35.333333333333336" class="neon-text">
+                  <tspan class="neon-char" style="animation-delay: 1.2s">&#160;</tspan>
+                </text><text x="578.6" y="35.333333333333336" class="neon-text">
+                  <tspan class="neon-char" style="animation-delay: 1.225s">&#160;</tspan>
+                </text><text x="590" y="35.333333333333336" class="neon-text">
+                  <tspan class="neon-char" style="animation-delay: 1.25s">|</tspan>
+                </text><text x="601.4" y="35.333333333333336" class="neon-text">
+                  <tspan class="neon-char" style="animation-delay: 1.275s">&#160;</tspan>
+                </text><text x="612.8" y="35.333333333333336" class="neon-text">
+                  <tspan class="neon-char" style="animation-delay: 1.3s">&#160;</tspan>
+                </text><text x="624.1999999999999" y="35.333333333333336" class="neon-text">
+                  <tspan class="neon-char" style="animation-delay: 1.325s">5</tspan>
+                </text><text x="635.6" y="35.333333333333336" class="neon-text">
+                  <tspan class="neon-char" style="animation-delay: 1.35s">2</tspan>
+                </text><text x="647" y="35.333333333333336" class="neon-text">
+                  <tspan class="neon-char" style="animation-delay: 1.375s">-</tspan>
+                </text><text x="658.4" y="35.333333333333336" class="neon-text">
+                  <tspan class="neon-char" style="animation-delay: 1.4s">W</tspan>
+                </text><text x="669.8" y="35.333333333333336" class="neon-text">
+                  <tspan class="neon-char" style="animation-delay: 1.425s">e</tspan>
+                </text><text x="681.1999999999999" y="35.333333333333336" class="neon-text">
+                  <tspan class="neon-char" style="animation-delay: 1.45s">e</tspan>
+                </text><text x="692.6" y="35.333333333333336" class="neon-text">
+                  <tspan class="neon-char" style="animation-delay: 1.475s">k</tspan>
+                </text><text x="704" y="35.333333333333336" class="neon-text">
+                  <tspan class="neon-char" style="animation-delay: 1.5s">&#160;</tspan>
+                </text><text x="715.4" y="35.333333333333336" class="neon-text">
+                  <tspan class="neon-char" style="animation-delay: 1.525s">H</tspan>
+                </text><text x="726.8" y="35.333333333333336" class="neon-text">
+                  <tspan class="neon-char" style="animation-delay: 1.55s">a</tspan>
+                </text><text x="738.1999999999999" y="35.333333333333336" class="neon-text">
+                  <tspan class="neon-char" style="animation-delay: 1.575s">b</tspan>
+                </text><text x="749.6" y="35.333333333333336" class="neon-text">
+                  <tspan class="neon-char" style="animation-delay: 1.6s">i</tspan>
+                </text><text x="761" y="35.333333333333336" class="neon-text">
+                  <tspan class="neon-char" style="animation-delay: 1.625s">t</tspan>
+                </text><text x="772.4" y="35.333333333333336" class="neon-text">
+                  <tspan class="neon-char" style="animation-delay: 1.65s">s</tspan>
+                </text>
+    
+    <text x="783.8" y="35.333333333333336" class="neon-text">
+                  <tspan class="neon-cursor" style="animation-delay: 2.175s">▊</tspan>
+                </text>
+  </g>
+</svg>

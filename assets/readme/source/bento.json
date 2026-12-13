@@ -1,0 +1,41 @@
+{
+  "palette": {
+    "bg": "#0B1611",
+    "card": "#12211A",
+    "border": "#223B2F",
+    "fg": "#F2F8F4",
+    "muted": "#8FA89B",
+    "accent": "#31A77D",
+    "accent2": "#E2AD45"
+  },
+  "eyebrow": "INTERACTIVE WORKSPACES",
+  "title": "Four Specialized Nutrition Surfaces",
+  "cols": 2,
+  "cardHeight": 172,
+  "cards": [
+    {
+      "tag": "/scanner",
+      "title": "Ocular AI Scanner",
+      "body": "Target-lock viewport with animated scan beam returning Chicken Tikka Kebab match (98.5% confidence) and macro breakdown.",
+      "accent": "#31A77D"
+    },
+    {
+      "tag": "/canvas",
+      "title": "Draggable Macro Canvas",
+      "body": "Keyboard-accessible @dnd-kit pantry builder computing real-time kcal, protein, carbs, and fat totals with GSAP log feedback.",
+      "accent": "#E2AD45"
+    },
+    {
+      "tag": "/coach",
+      "title": "Gemini Direct Link",
+      "body": "Conversational nutrition assistant delivering practical meal balance, protein distribution, and breakfast guidance.",
+      "accent": "#668BC5"
+    },
+    {
+      "tag": "/habits",
+      "title": "52-Week Habit Heatmap",
+      "body": "Scrollable 364-day adherence grid with 0-4 intensity levels, 64-day streak banner, weekly synopsis, and Iron Reactor badge.",
+      "accent": "#31A77D"
+    }
+  ]
+}

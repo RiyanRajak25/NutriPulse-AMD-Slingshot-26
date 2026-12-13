@@ -1,0 +1,28 @@
+{
+  "palette": {
+    "bg": "#0B1611",
+    "card": "#12211A",
+    "border": "#223B2F",
+    "fg": "#F2F8F4",
+    "muted": "#8FA89B",
+    "accent": "#31A77D",
+    "accent2": "#E2AD45"
+  },
+  "title": "NutriPulse Technology Stack",
+  "subtitle": "Production dependencies verified directly from nutripulse/package.json & schema.prisma",
+  "cols": 4,
+  "items": [
+    { "name": "Next.js 16", "slug": "nextdotjs", "role": "App Router (16.2.1)" },
+    { "name": "React 19", "slug": "react", "role": "UI Runtime (19.2.4)" },
+    { "name": "TypeScript 5", "slug": "typescript", "role": "Strict Type Safety" },
+    { "name": "Tailwind CSS 4", "slug": "tailwindcss", "role": "Design Tokens" },
+    { "name": "Prisma 7", "slug": "prisma", "role": "ORM & Schema (7.10)", "color": "#81E6D9" },
+    { "name": "SQLite", "slug": "sqlite", "role": "Local Datasource", "color": "#60A5FA" },
+    { "name": "GSAP 3.14", "slug": "greensock", "role": "Timeline Motion" },
+    { "name": "Framer Motion", "slug": "framer", "role": "Spring Transitions" },
+    { "name": "Three.js + R3F", "slug": "threedotjs", "role": "WebGL / 3D Canvas" },
+    { "name": "Google AI SDK", "slug": "googlegemini", "role": "@ai-sdk/google" },
+    { "name": "Firebase 12", "slug": "firebase", "role": "Cloud Integration" },
+    { "name": "Vitest 4", "slug": "vitest", "role": "Unit Test Runner" }
+  ]
+}

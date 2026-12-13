@@ -1,0 +1,30 @@
+{
+  "width": 1200,
+  "fps": 25,
+  "duration": 4.8,
+  "colors": 256,
+  "dither": "none",
+  "clip_to_base_alpha": true,
+  "max_size_mb": 2.0,
+  "reveals": [
+    {
+      "id": "title-highlight",
+      "axis": "x",
+      "start": 0.05,
+      "end": 0.95,
+      "exit": { "start": 4.0, "end": 4.76 }
+    }
+  ],
+  "layers": [
+    {
+      "id": "card-scanner",
+      "enter": { "start": 0.15, "end": 1.05, "from": [-24, 18] },
+      "exit": { "start": 4.0, "end": 4.76, "to": [-10, 8] }
+    },
+    {
+      "id": "card-habits",
+      "enter": { "start": 0.45, "end": 1.35, "from": [28, 18] },
+      "exit": { "start": 4.0, "end": 4.76, "to": [10, 8] }
+    }
+  ]
+}

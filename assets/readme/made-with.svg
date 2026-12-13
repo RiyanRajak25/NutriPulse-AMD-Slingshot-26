@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="64" viewBox="0 0 420 64" role="img" aria-labelledby="title desc">
+  <title id="title">README made with beautify-github-readme</title>
+  <desc id="desc">Project-native attribution badge linking to beautify-github-readme.</desc>
+  <rect x="1" y="1" width="418" height="62" rx="16" fill="#0B1611" stroke="#223B2F" stroke-width="1.5"/>
+  <rect x="16" y="18" width="28" height="28" rx="8" fill="#31A77D" fill-opacity="0.18"/>
+  <circle cx="30" cy="32" r="6" fill="#31A77D"/>
+  <text x="56" y="27" fill="#8FA89B" font-family="ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace" font-size="11" font-weight="700" letter-spacing="1.6">README MADE WITH</text>
+  <text x="56" y="47" fill="#F2F8F4" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="18" font-weight="740">beautify-github-readme</text>
+  <path d="M382 32h16m-6-6l6 6-6 6" fill="none" stroke="#31A77D" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

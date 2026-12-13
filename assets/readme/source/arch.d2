@@ -1,0 +1,36 @@
+direction: right
+
+user: User Browser {
+  shape: rectangle
+}
+
+app: NutriPulse Next.js 16 App {
+  home: "/ — Daily Overview"
+  scanner: "/scanner — Ocular AI Scanner"
+  canvas: "/canvas — Macro Canvas (@dnd-kit)"
+  coach: "/coach — Gemini Direct Link"
+  habits: "/habits — 52-Week Heatmap"
+}
+
+ui: Interactive UI & Motion Layer {
+  motion: GSAP 3.14 + Framer Motion
+  dnd: "@dnd-kit/core + sortable"
+  spatial: Three.js + React Three Fiber
+}
+
+logic: Core Nutrition Engine {
+  calc: "calculateMacros() [4/4/9 kcal]"
+  scan: "getScanResult() + MacroResult"
+}
+
+data: Persistence & AI SDK {
+  prisma: "Prisma 7 SQLite (User, FoodItem, MealLog, HabitLog)"
+  sdk: "Vercel AI SDK + @ai-sdk/google + Firebase"
+}
+
+user -> app.home
+app.scanner -> logic.scan
+app.canvas -> ui.dnd -> logic.calc
+app -> ui.motion
+logic -> data.prisma
+app.coach -> data.sdk

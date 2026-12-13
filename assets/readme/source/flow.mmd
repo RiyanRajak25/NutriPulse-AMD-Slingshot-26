@@ -1,0 +1,12 @@
+flowchart LR
+    U["User Action"] --> R{"Workspace Route"}
+    R -->|"/scanner"| S["Ocular AI Scanner<br/>Reticle + Scan Beam"]
+    R -->|"/canvas"| C["Macro Canvas<br/>@dnd-kit Plate Drop"]
+    R -->|"/coach"| A["Gemini Direct Link<br/>Context-Aware Guidance"]
+    R -->|"/habits"| H["52-Week Heatmap<br/>364-Day Score Grid"]
+
+    S -->|"getScanResult()"| M["Macro Breakdown<br/>kcal · Protein · Carbs · Fat"]
+    C -->|"calculateMacros()"| M
+    M -->|"MealLog / HabitLog"| DB[("Prisma 7 SQLite<br/>User · FoodItem · Logs")]
+    A -->|"Practical Macro Decision"| M
+    H -->|"Streak + Iron Reactor"| DB

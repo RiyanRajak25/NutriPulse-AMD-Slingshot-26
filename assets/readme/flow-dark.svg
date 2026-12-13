@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1471.493 362.6" width="1471.493" height="362.6" style="--bg:#0B1611;--fg:#F2F8F4;--line:#31A77D;--accent:#E2AD45;--muted:#A6BDB1;--surface:#12211A;--border:#2D5240;background:var(--bg)">
+  <title>NutriPulse Interactive User Flow</title><desc>Architecture and workflow diagram</desc>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=-apple-system%2C%20BlinkMacSystemFont%2C%20'Segoe%20UI'%2C%20sans-serif:wght@400;500;600;700&amp;display=swap');
+  text { font-family: '-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif', system-ui, sans-serif; }
+  svg {
+    /* Derived from --bg and --fg (overridable via --line, --accent, etc.) */
+    --_text:          var(--fg);
+    --_text-sec:      var(--muted, color-mix(in srgb, var(--fg) 60%, var(--bg)));
+    --_text-muted:    var(--muted, color-mix(in srgb, var(--fg) 40%, var(--bg)));
+    --_text-faint:    color-mix(in srgb, var(--fg) 25%, var(--bg));
+    --_line:          var(--line, color-mix(in srgb, var(--fg) 50%, var(--bg)));
+    --_arrow:         var(--accent, color-mix(in srgb, var(--fg) 85%, var(--bg)));
+    --_node-fill:     var(--surface, color-mix(in srgb, var(--fg) 3%, var(--bg)));
+    --_node-stroke:   var(--border, color-mix(in srgb, var(--fg) 20%, var(--bg)));
+    --_group-fill:    var(--bg);
+    --_group-hdr:     color-mix(in srgb, var(--fg) 5%, var(--bg));
+    --_inner-stroke:  color-mix(in srgb, var(--fg) 12%, var(--bg));
+    --_key-badge:     color-mix(in srgb, var(--fg) 10%, var(--bg));
+  }
+</style>
+<defs>
+  <marker id="arrowhead" markerWidth="8" markerHeight="5" refX="7" refY="2.5" orient="auto">
+    <polygon points="0 0, 8 2.5, 0 5" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
+  </marker>
+  <marker id="arrowhead-start" markerWidth="8" markerHeight="5" refX="1" refY="2.5" orient="auto-start-reverse">
+    <polygon points="8 0, 0 2.5, 8 5" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
+  </marker>
+</defs>
+<polyline class="edge" data-from="U" data-to="R" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="150.863,189.60000000000002 194.863,189.60000000000002" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="R" data-to="S" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="/scanner" points="314.6834,138.2484 438.7039999999999,138.2484 438.7039999999999,66.9 555.6429999999999,66.9" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="R" data-to="C" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="/canvas" points="348.9178,172.4828 438.7039999999999,172.4828 438.7039999999999,148.70000000000002 555.6429999999999,148.70000000000002" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="R" data-to="A" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="/coach" points="348.91780000000006,206.7172 398.035,206.7172 398.035,230.5 496.355,230.50000000000006" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="R" data-to="H" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="/habits" points="314.6834,240.95160000000004 398.035,240.95160000000004 398.035,295.70000000000005 915.3939999999998,295.70000000000005" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="S" data-to="M" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="getScanResult()" points="715.4119999999999,66.9 868.585,66.9 868.585,135.25000000000003 880.585,135.25000000000003" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="C" data-to="M" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="calculateMacros()" points="709.4839999999998,148.70000000000002 880.585,148.70000000000005" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="M" data-to="DB" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="MealLog / HabitLog" points="1082.591,148.70000000000005 1239.7169999999999,148.70000000000005 1239.7169999999999,210.90000000000003 1251.7169999999999,210.90000000000003" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="A" data-to="M" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="Practical Macro Decision" points="683.5409999999999,230.50000000000006 868.585,230.5 868.585,162.15000000000003 880.585,162.15000000000003" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="H" data-to="DB" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="Streak + Iron Reactor" points="1073.6809999999998,295.70000000000005 1239.7169999999999,295.70000000000005 1239.7169999999999,233.5 1251.7169999999999,233.5" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<g class="edge-label" data-from="R" data-to="S" data-label="/scanner">
+  <rect x="467.30999999999995" y="50.90000000000001" width="61.012" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="497.8159999999999" y="66.05000000000001" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">/scanner</text>
+</g>
+<g class="edge-label" data-from="R" data-to="C" data-label="/canvas">
+  <rect x="446.7039999999999" y="132.70000000000002" width="56.26" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="474.8339999999999" y="147.85000000000002" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">/canvas</text>
+</g>
+<g class="edge-label" data-from="R" data-to="A" data-label="/coach">
+  <rect x="406.035" y="214.5" width="50.32" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="431.19500000000005" y="229.65" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">/coach</text>
+</g>
+<g class="edge-label" data-from="R" data-to="H" data-label="/habits">
+  <rect x="826.262" y="279.70000000000005" width="49.132" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="850.828" y="294.85" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">/habits</text>
+</g>
+<g class="edge-label" data-from="S" data-to="M" data-label="getScanResult()">
+  <rect x="768.0909999999999" y="50.90000000000001" width="92.49400000000003" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="814.338" y="66.05000000000001" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">getScanResult()</text>
+</g>
+<g class="edge-label" data-from="C" data-to="M" data-label="calculateMacros()">
+  <rect x="736.8049999999998" y="132.70000000000002" width="103.78000000000003" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="788.6949999999998" y="147.85000000000002" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">calculateMacros()</text>
+</g>
+<g class="edge-label" data-from="M" data-to="DB" data-label="MealLog / HabitLog">
+  <rect x="1122.591" y="132.70000000000005" width="109.126" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="1177.154" y="147.85000000000005" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">MealLog / HabitLog</text>
+</g>
+<g class="edge-label" data-from="A" data-to="M" data-label="Practical Macro Decision">
+  <rect x="723.5409999999999" y="214.5" width="137.04399999999998" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="792.0629999999999" y="229.65" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">Practical Macro Decision</text>
+</g>
+<g class="edge-label" data-from="H" data-to="DB" data-label="Streak + Iron Reactor">
+  <rect x="1113.6809999999998" y="279.70000000000005" width="118.03600000000003" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="1172.6989999999998" y="294.85" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">Streak + Iron Reactor</text>
+</g>
+<g class="node" data-id="U" data-label="User Action" data-shape="rectangle">
+  <rect x="40" y="171.15000000000003" width="110.863" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="95.4315" y="189.60000000000002" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">User Action</text>
+</g>
+<g class="node" data-id="R" data-label="Workspace Route" data-shape="diamond">
+  <polygon points="280.449,104.01400000000001 366.035,189.60000000000002 280.449,275.18600000000004 194.863,189.60000000000002" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="280.449" y="189.60000000000002" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Workspace Route</text>
+</g>
+<g class="node" data-id="S" data-label="Ocular AI Scanner
+Reticle + Scan Beam" data-shape="rectangle">
+  <rect x="555.6429999999999" y="40" width="159.769" height="53.800000000000004" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="635.5274999999999" y="66.9" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)"><tspan x="635.5274999999999" dy="-3.9000000000000012">Ocular AI Scanner</tspan><tspan x="635.5274999999999" dy="16.900000000000002">Reticle + Scan Beam</tspan></text>
+</g>
+<g class="node" data-id="C" data-label="Macro Canvas
+@dnd-kit Plate Drop" data-shape="rectangle">
+  <rect x="555.6429999999999" y="121.80000000000001" width="153.841" height="53.800000000000004" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="632.5635" y="148.70000000000002" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)"><tspan x="632.5635" dy="-3.9000000000000012">Macro Canvas</tspan><tspan x="632.5635" dy="16.900000000000002">@dnd-kit Plate Drop</tspan></text>
+</g>
+<g class="node" data-id="A" data-label="Gemini Direct Link
+Context-Aware Guidance" data-shape="rectangle">
+  <rect x="496.355" y="203.60000000000002" width="187.18599999999998" height="53.800000000000004" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="589.948" y="230.50000000000003" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)"><tspan x="589.948" dy="-3.9000000000000012">Gemini Direct Link</tspan><tspan x="589.948" dy="16.900000000000002">Context-Aware Guidance</tspan></text>
+</g>
+<g class="node" data-id="H" data-label="52-Week Heatmap
+364-Day Score Grid" data-shape="rectangle">
+  <rect x="915.3939999999998" y="268.8" width="158.287" height="53.800000000000004" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="994.5374999999998" y="295.7" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)"><tspan x="994.5374999999998" dy="-3.9000000000000012">52-Week Heatmap</tspan><tspan x="994.5374999999998" dy="16.900000000000002">364-Day Score Grid</tspan></text>
+</g>
+<g class="node" data-id="M" data-label="Macro Breakdown
+kcal · Protein · Carbs · Fat" data-shape="rectangle">
+  <rect x="880.585" y="121.80000000000003" width="202.00599999999994" height="53.800000000000004" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="981.588" y="148.70000000000002" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)"><tspan x="981.588" dy="-3.9000000000000012">Macro Breakdown</tspan><tspan x="981.588" dy="16.900000000000002">kcal · Protein · Carbs · Fat</tspan></text>
+</g>
+<g class="node" data-id="DB" data-label="Prisma 7 SQLite
+User · FoodItem · Logs" data-shape="cylinder">
+  <rect x="1251.7169999999999" y="195.3" width="179.77599999999998" height="53.80000000000001" fill="var(--_node-fill)" stroke="none" />
+  <line x1="1251.7169999999999" y1="195.3" x2="1251.7169999999999" y2="249.10000000000002" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <line x1="1431.493" y1="195.3" x2="1431.493" y2="249.10000000000002" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <ellipse cx="1341.6049999999998" cy="249.10000000000002" rx="89.88799999999999" ry="7" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <ellipse cx="1341.6049999999998" cy="195.3" rx="89.88799999999999" ry="7" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="1341.6049999999998" y="222.20000000000002" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)"><tspan x="1341.6049999999998" dy="-3.9000000000000012">Prisma 7 SQLite</tspan><tspan x="1341.6049999999998" dy="16.900000000000002">User · FoodItem · Logs</tspan></text>
+</g>
+</svg>

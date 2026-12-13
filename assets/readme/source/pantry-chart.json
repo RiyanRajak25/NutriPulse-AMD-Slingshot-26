@@ -1,0 +1,13 @@
+{
+  "theme": "dark",
+  "bg": "#0B1611",
+  "fg": "#F2F8F4",
+  "border": "#223B2F",
+  "muted": "#8FA89B",
+  "type": "barh",
+  "title": "Macro Canvas Pantry — Energy per Serving (4 / 4 / 9 kcal/g)",
+  "labels": ["Brown Rice (5P · 45C · 1.6F)", "Almonds (6P · 6C · 14F)", "Chicken Breast (31P · 0C · 3.6F)", "Broccoli (2.8P · 6C · 0.3F)"],
+  "values": [214.4, 174.0, 156.4, 37.9],
+  "colors": ["#E2AD45", "#668BC5", "#31A77D", "#4BE0A8"],
+  "xlabel": "Calculated Calories (kcal)"
+}

@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="544" viewBox="0 0 1200 544" role="img" aria-labelledby="title desc">
+  <title id="title">Four Specialized Nutrition Surfaces</title>
+  <desc id="desc">INTERACTIVE WORKSPACES — Four Specialized Nutrition Surfaces</desc>
+  <rect x="1" y="1" width="1198" height="542" rx="26" fill="#0B1611" stroke="#223B2F" stroke-width="1.5"/>
+  <text x="56" y="46" fill="#31A77D" font-family="ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace" font-size="16" font-weight="700" letter-spacing="2.2">INTERACTIVE WORKSPACES</text>
+  <text x="56" y="92" fill="#F2F8F4" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="40" font-weight="800" letter-spacing="-0.8">Four Specialized Nutrition Surfaces</text>
+  
+  <g>
+    <rect x="56" y="128" width="534" height="172" rx="18" fill="#12211A" stroke="#223B2F" stroke-width="1.5"/>
+    <rect x="82" y="150" width="104" height="28" rx="14" fill="#31A77D" fill-opacity="0.16"/>
+    <text x="94" y="169" fill="#31A77D" font-family="ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace" font-size="15" font-weight="700">/scanner</text>
+    <circle cx="554" cy="162" r="8" fill="#31A77D"/>
+    <text x="82" y="204" fill="#F2F8F4" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="24" font-weight="740">Ocular AI Scanner</text>
+    <text x="82" y="232" fill="#8FA89B" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="18">Target-lock viewport with animated scan beam</text>
+    <text x="82" y="256" fill="#8FA89B" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="18">returning Chicken Tikka Kebab match (98.5%</text>
+    <text x="82" y="280" fill="#8FA89B" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="18">confidence) and macro breakdown.</text>
+  </g>
+
+  <g>
+    <rect x="610" y="128" width="534" height="172" rx="18" fill="#12211A" stroke="#223B2F" stroke-width="1.5"/>
+    <rect x="636" y="150" width="94" height="28" rx="14" fill="#E2AD45" fill-opacity="0.16"/>
+    <text x="648" y="169" fill="#E2AD45" font-family="ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace" font-size="15" font-weight="700">/canvas</text>
+    <circle cx="1108" cy="162" r="8" fill="#E2AD45"/>
+    <text x="636" y="204" fill="#F2F8F4" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="24" font-weight="740">Draggable Macro Canvas</text>
+    <text x="636" y="232" fill="#8FA89B" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="18">Keyboard-accessible @dnd-kit pantry builder</text>
+    <text x="636" y="256" fill="#8FA89B" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="18">computing real-time kcal, protein, carbs, and</text>
+    <text x="636" y="280" fill="#8FA89B" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="18">fat totals with GSAP log feedback.</text>
+  </g>
+
+  <g>
+    <rect x="56" y="320" width="534" height="172" rx="18" fill="#12211A" stroke="#223B2F" stroke-width="1.5"/>
+    <rect x="82" y="342" width="84" height="28" rx="14" fill="#668BC5" fill-opacity="0.16"/>
+    <text x="94" y="361" fill="#668BC5" font-family="ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace" font-size="15" font-weight="700">/coach</text>
+    <circle cx="554" cy="354" r="8" fill="#668BC5"/>
+    <text x="82" y="396" fill="#F2F8F4" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="24" font-weight="740">Gemini Direct Link</text>
+    <text x="82" y="424" fill="#8FA89B" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="18">Conversational nutrition assistant delivering</text>
+    <text x="82" y="448" fill="#8FA89B" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="18">practical meal balance, protein distribution,</text>
+    <text x="82" y="472" fill="#8FA89B" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="18">and breakfast guidance.</text>
+  </g>
+
+  <g>
+    <rect x="610" y="320" width="534" height="172" rx="18" fill="#12211A" stroke="#223B2F" stroke-width="1.5"/>
+    <rect x="636" y="342" width="94" height="28" rx="14" fill="#31A77D" fill-opacity="0.16"/>
+    <text x="648" y="361" fill="#31A77D" font-family="ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace" font-size="15" font-weight="700">/habits</text>
+    <circle cx="1108" cy="354" r="8" fill="#31A77D"/>
+    <text x="636" y="396" fill="#F2F8F4" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="24" font-weight="740">52-Week Habit Heatmap</text>
+    <text x="636" y="424" fill="#8FA89B" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="18">Scrollable 364-day adherence grid with 0-4</text>
+    <text x="636" y="448" fill="#8FA89B" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="18">intensity levels, 64-day streak banner, weekly</text>
+    <text x="636" y="472" fill="#8FA89B" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="18">synopsis, and Iron Reactor badge.</text>
+  </g>
+</svg>
