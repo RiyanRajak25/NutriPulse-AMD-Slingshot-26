@@ -6,8 +6,11 @@ const inter = Inter({ subsets: ['latin'], variable: '--font-inter' });
 const bangers = Bangers({ weight: '400', subsets: ['latin'], variable: '--font-bangers' });
 
 export const metadata: Metadata = {
-  title: 'NutriPulse | Comic Edition',
-  description: 'AI Precision Meets Indian Comic Action.',
+  title: {
+    default: 'NutriPulse',
+    template: '%s | NutriPulse',
+  },
+  description: 'Nutrition tools for meal scanning, macro planning, and habit tracking.',
 };
 
 export default function RootLayout({
@@ -17,16 +20,9 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className={`${inter.variable} ${bangers.variable} font-sans antialiased bg-[#FDFBF7] text-[#111827]`}>
-        <div className="absolute inset-0 pointer-events-none opacity-20" 
-             style={{ 
-               backgroundImage: 'radial-gradient(#111827 1.5px, transparent 1.5px)', 
-               backgroundSize: '24px 24px' 
-             }} 
-        />
-        <div className="relative z-10">
-          {children}
-        </div>
+      <body className={`${inter.variable} ${bangers.variable} antialiased`}>
+        <a className="skip-link" href="#main-content">Skip to main content</a>
+        <div id="main-content" className="relative z-10">{children}</div>
       </body>
     </html>
   );
