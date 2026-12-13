@@ -260,7 +260,3 @@ This repository includes both the **working Next.js 16 frontend prototype** (`nu
 </details>
 
 ---
-
-<div align="center">
-  <a href="https://github.com/oil-oil/beautify-github-readme"><img src="./assets/readme/made-with.svg" width="300" alt="README made with beautify-github-readme"></a>
-</div>
